@@ -4,11 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0f0f14">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="QrNotes">
+  <link rel="manifest" href="/static/manifest.webmanifest">
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/static/icons/icon-192.png">
   <title>QrNotes - <%= it.title %></title>
   <link rel="stylesheet" href="/static/css/app.css">
 </head>
 <body class="min-h-dvh bg-neutral-950 font-sans text-neutral-100 antialiased">
-  <main class="mx-auto max-w-md px-6 py-4"><%~ it.body %></main>
+  <% /* wide: optional flag, doubles the content width on desktop (md and up) */ %>
+  <main class="mx-auto max-w-md px-6 py-4<% if (it.wide) { %> md:max-w-4xl<% } %>"><%~ it.body %></main>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js');
+    }
+  </script>
 </body>
 </html>

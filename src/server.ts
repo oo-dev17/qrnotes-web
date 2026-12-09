@@ -13,6 +13,7 @@ import notesRoutes from './routes/notes.js';
 import scanRoutes from './routes/scan.js';
 import liveRoutes from './routes/live.js';
 import sketchRoutes from './routes/sketch.js';
+import pwaRoutes from './routes/pwa.js';
 
 const app = Fastify({ logger: true });
 
@@ -34,5 +35,6 @@ await app.register(notesRoutes);
 await app.register(scanRoutes);
 await app.register(liveRoutes);
 await app.register(sketchRoutes);
+await app.register(pwaRoutes);
 
 await app.listen({ port: config.port, host: '0.0.0.0' });

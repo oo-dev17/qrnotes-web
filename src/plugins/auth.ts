@@ -10,11 +10,12 @@ declare module 'fastify' {
   }
 }
 
-// Public: login page, all /auth/* routes and static files
-// (without these files the login page cannot load).
+// Public: login page, all /auth/* routes, static files (without these files the login page
+// cannot load) and the service worker (it must be registrable before login).
 function isPublic(pathname: string): boolean {
   return (
     pathname === '/login' ||
+    pathname === '/sw.js' ||
     pathname.startsWith('/auth/') ||
     pathname.startsWith('/static/')
   );
