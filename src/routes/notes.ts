@@ -148,6 +148,7 @@ const notesRoutes: FastifyPluginAsync = async (app) => {
         contentHtml: linkifyText(note.content),
         liveFiles: fileKeys(note.images, note.documents, note.hasSketch),
         error: str(request.query.fehler).slice(0, 300),
+        wide: true,
       });
     },
   );
