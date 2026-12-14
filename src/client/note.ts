@@ -10,6 +10,11 @@ if (page) {
   });
 }
 
+// The camera option needs a touch device (phone). Elsewhere (desktop Chrome) only the folder option stays.
+if (!window.matchMedia('(any-pointer: coarse)').matches) {
+  document.querySelectorAll<HTMLElement>('.js-camera').forEach((el) => el.remove());
+}
+
 // File selection starts the upload immediately. While uploading, the element shows 'Loading…'.
 // Diagnostics: the status text on the button shows what the browser detected (readable on a phone without a console).
 document.querySelectorAll<HTMLInputElement>('input.js-autoupload').forEach((input) => {
